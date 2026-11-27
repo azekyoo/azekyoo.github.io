@@ -438,9 +438,11 @@
 
         removeEventListener('scroll', onScroll);
         removeEventListener('resize', onResize);
+        removeEventListener('click', finish, true);
     }
 
-    // No skip: the build always plays. Each part becomes clickable as soon as it is styled.
+    // Any click skips the build: every remaining part is handed back at once. Scrolling does not skip.
+    addEventListener('click', finish, true);
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onResize);
 
